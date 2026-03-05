@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -e
+set -x
+
+uv run --env-file .env fastapi dev app/main.py
