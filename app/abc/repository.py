@@ -6,7 +6,7 @@ from typing import Any, Self, get_args, get_origin
 from sqlmodel import Session, select
 
 from app.abc.model import Model
-from app.db import SessionDep
+from app.deps import SessionDep
 
 
 class Repository[T: Model](ABC):

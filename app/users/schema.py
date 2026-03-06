@@ -6,7 +6,7 @@ from pydantic import AnyUrl, BaseModel, EmailStr, HttpUrl, SecretStr, computed_f
 from app.config import settings
 
 
-class IUser(BaseModel):
+class UserSchema(BaseModel):
     id: UUID
     email: EmailStr
     created_at: datetime
@@ -17,11 +17,11 @@ class IUser(BaseModel):
         return HttpUrl(f"http://{settings.host}/api/v1/users/{self.id}")
 
 
-class IUserCreate(BaseModel):
+class UserCreateSchema(BaseModel):
     email: EmailStr
     password: SecretStr
 
 
-class IUserUpdate(BaseModel):
+class UserUpdateSchema(BaseModel):
     email: EmailStr | None = None
     password: SecretStr | None = None
